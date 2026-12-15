@@ -2,6 +2,13 @@
 
 Plugin trợ lý điều hành, lát ngoại tuyến đầu tiên: một lệnh đọc dữ liệu tổng hợp (synthetic) từ stdin và in ra bản nháp memo quyết định để người có thẩm quyền xem xét.
 
+## Bắt đầu trong hệ OpcOS
+
+- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
+- **Khi cài riêng lẻ — standalone (không có OpcOS):** Bỏ qua phần OpcOS, xem mục cài đặt trong README này và dùng cấu trúc trạm độc lập của chính repo này.
+
+[Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
+
 ## Giới hạn phạm vi (đọc trước)
 
 - Kết quả là **bản nháp xác định** (deterministic draft): cùng input cho cùng byte output. Đó **không phải** lời khuyên AI đã được nghiệm thu hay đánh giá chất lượng.
