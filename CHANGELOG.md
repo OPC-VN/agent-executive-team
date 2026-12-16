@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 0.3.0 — 2026-12-17
+
+### Thêm
+
+- Khai báo trạm v2 của phòng Điều hành và lệnh `station_resolve.py` để tra thư mục trong OpcOS hoặc khi dùng độc lập.
+- Hướng dẫn lưu bản nháp từ dữ liệu tổng hợp vào ô `decisions` khi người dùng yêu cầu. Lệnh tạo memo vẫn chỉ in kết quả ra stdout.
+
 ## 0.2.0 — 2026-11-08
 
 SPR-02 (hợp đồng gọi `1.1.0`):
