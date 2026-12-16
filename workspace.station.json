@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "repo_key": "agent-executive-team",
+  "station_env": "WS_AGENT_EXECUTIVE_TEAM",
+  "area_id": "executive_workspace",
+  "station_kind": "department",
+  "clients": false,
+  "slots": {
+    "profile": {"path": "01_COMPANY_PROFILE"},
+    "strategy": {"path": "02_STRATEGY"},
+    "decisions": {"path": "03_DECISIONS"},
+    "governance": {"path": "04_GOVERNANCE"},
+    "partnerships": {"path": "05_PARTNERSHIPS"},
+    "okr": {"path": "06_OKR_KPI"},
+    "performance": {"path": "07_PERFORMANCE"},
+    "knowledge": {"path": "08_KNOWLEDGE"},
+    "meetings": {"path": "99_MEETING_NOTES"},
+    "state": {"path": ".station"}
+  },
+  "standalone_scaffold": [
+    "01_COMPANY_PROFILE",
+    "02_STRATEGY",
+    "03_DECISIONS",
+    "04_GOVERNANCE",
+    "05_PARTNERSHIPS",
+    "06_OKR_KPI",
+    "07_PERFORMANCE",
+    "08_KNOWLEDGE",
+    "99_MEETING_NOTES"
+  ]
+}
