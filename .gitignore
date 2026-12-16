@@ -6,6 +6,8 @@ htmlcov/
 *.py[cod]
 .venv/
 .tmp/
+workspaces/
+runtime/
 docs/plans/
 docs/evidence/
 .agile.json

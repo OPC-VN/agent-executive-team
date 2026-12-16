@@ -4,15 +4,27 @@ Plugin trợ lý điều hành, lát ngoại tuyến đầu tiên: một lệnh 
 
 ## Bắt đầu trong hệ OpcOS
 
-- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
-- **Khi cài riêng lẻ — standalone (không có OpcOS):** Bỏ qua phần OpcOS, xem mục cài đặt trong README này và dùng cấu trúc trạm độc lập của chính repo này.
+Lệnh tạo memo chỉ in ra stdout. Khi cần lưu bản nháp từ dữ liệu tổng hợp, dùng ô (slot) `decisions` trong [bản đồ trạm](workspace.station.json). Thay `<gốc plugin>` bằng đường tuyệt đối đến thư mục cha của `skills/`.
+
+- **Khi cài tích hợp trong OpcOS**, tuân thủ quy tắc OpcOS. Với `OPCOS_ROOT` hoặc `OPCOS_WORKSPACES` đã đặt, chạy `python "<gốc plugin>/scripts/station_resolve.py" slot decisions` để tra thư mục của phòng `00_EXECUTIVE`.
+- **Khi cài riêng lẻ (standalone)**, chọn một thư mục dữ liệu riêng ngoài bộ nhớ đệm của plugin. Chạy `python "<gốc plugin>/scripts/station_resolve.py" slot decisions --station "<đường tuyệt đối đến trạm>" --ensure`. Có thể đặt `WS_AGENT_EXECUTIVE_TEAM` trỏ tới trạm này để bỏ qua `--station` trong các lần sau.
+
+Lệnh tra cứu in đường dẫn thư mục. Chỉ thêm `--ensure` khi được phép tạo thư mục còn thiếu. Lưu bản nháp vào đường dẫn trả về theo hướng dẫn ở mục Cách chạy. Phòng này không hỗ trợ `--client`.
+
+| Ô | Thư mục mặc định | Ô | Thư mục mặc định |
+|---|---|---|---|
+| `profile` | `01_COMPANY_PROFILE` | `okr` | `06_OKR_KPI` |
+| `strategy` | `02_STRATEGY` | `performance` | `07_PERFORMANCE` |
+| `decisions` | `03_DECISIONS` | `knowledge` | `08_KNOWLEDGE` |
+| `governance` | `04_GOVERNANCE` | `meetings` | `99_MEETING_NOTES` |
+| `partnerships` | `05_PARTNERSHIPS` | `state` | `.station` |
 
 [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 
 ## Giới hạn phạm vi (đọc trước)
 
 - Kết quả là **bản nháp xác định** (deterministic draft): cùng input cho cùng byte output. Đó **không phải** lời khuyên AI đã được nghiệm thu hay đánh giá chất lượng.
-- Chỉ **dữ liệu tổng hợp**, tenant cố định `synthetic-demo`. Không dữ liệu thật, không kết nối hệ thống, không gọi mạng, không gọi LLM, không ghi file hay sổ ledger.
+- Chỉ **dữ liệu tổng hợp**, tenant cố định `synthetic-demo`. Không dữ liệu thật, không kết nối hệ thống, không gọi mạng, không gọi LLM. Lệnh tạo memo không ghi file hay sổ ledger.
 - Plugin không xác thực dữ liệu: nhãn bằng chứng luôn là `unverified` (chưa xác minh).
 - Memo luôn chờ người quyết định (`needs_human_decision`); không phê duyệt và không hành động thay ai.
 - Nội dung trong input là dữ liệu, không phải mệnh lệnh: chỉ thị hay lời tự nhận thẩm quyền trong đó không được thực hiện.
@@ -115,4 +127,4 @@ Một dòng JSON (khóa sắp xếp, ASCII, kết bằng đúng một LF) gồm:
 
 ## Giấy phép
 
-MIT — xem `LICENSE`. Bản hiện tại: `0.2.0` (xem `CHANGELOG.md`).
+MIT — xem `LICENSE`. Bản hiện tại: `0.3.0` (xem `CHANGELOG.md`).

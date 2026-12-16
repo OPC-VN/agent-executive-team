@@ -59,7 +59,7 @@ def _shipped_files():
 def test_manifest_fields(manifest):
     data = _load(manifest)
     assert data["name"] == "agent-executive-team"
-    assert data["version"] == "0.2.0"
+    assert data["version"] == "0.3.0"
     assert data["skills"] == "./skills/"
     assert data["license"] == "MIT"
     assert data["author"] == {"name": "Nguyễn Quang Đức"}
