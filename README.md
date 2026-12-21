@@ -127,4 +127,4 @@ Một dòng JSON (khóa sắp xếp, ASCII, kết bằng đúng một LF) gồm:
 
 ## Giấy phép
 
-MIT — xem `LICENSE`. Bản hiện tại: `0.3.0` (xem `CHANGELOG.md`).
+MIT — xem `LICENSE`. Bản hiện tại: `0.3.1` (xem `CHANGELOG.md`).
