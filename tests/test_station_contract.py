@@ -64,7 +64,7 @@ def assert_error(result, status, code):
 
 def test_resolver_matches_template_digest():
     source = (ROOT / SCRIPT).read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(source).hexdigest() == "edaa388e7debc5f1cc78cc7bf3f28b84e46032aefb71f1abaf7e471dd5c200fe"
+    assert hashlib.sha256(source).hexdigest() == "10c4f71358dcaaba2dc142847fbcf86d085f7771c98a69d5d7689aa3ff6ff91d"
 
 
 def test_executive_manifest():
