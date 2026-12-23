@@ -9,6 +9,7 @@ from agent_executive_team import cli
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+README_VI = ROOT / "README.vi.md"
 SKILL = ROOT / "skills" / "chief-of-staff" / "SKILL.md"
 CONTRACT = ROOT / "docs" / "CONTRACT.md"
 ECOSYSTEM = ROOT / "ECOSYSTEM.md"
@@ -20,7 +21,7 @@ def _read(path):
     return path.read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("path", [README, SKILL, CONTRACT], ids=["README", "SKILL", "CONTRACT"])
+@pytest.mark.parametrize("path", [README, README_VI, SKILL, CONTRACT], ids=["README", "README_VI", "SKILL", "CONTRACT"])
 @pytest.mark.parametrize("needle", SHARED)
 def test_shared_strings_are_in_every_document(path, needle):
     assert needle in _read(path)
@@ -66,16 +67,18 @@ def test_contract_exit_table_matches_cli_constants():
 
 
 def test_python_floor_phrase_is_the_same_everywhere():
-    for path in (README, SKILL, CONTRACT):
+    for path in (README_VI, SKILL, CONTRACT):
         assert "Python 3.11 trở lên" in _read(path), path.name
         assert "3.10" not in _read(path), path.name
+    assert "3.10" not in _read(README)
 
 
 def test_readme_names_both_install_sources_and_no_stale_remote_claim():
-    text = _read(README)
-    assert "chưa có remote" not in text.lower()
-    assert "OPC-VN/agent-executive-team" in text
-    assert "chưa kiểm cài thật" in text
+    for path in (README, README_VI):
+        text = _read(path)
+        assert "chưa có remote" not in text.lower()
+        assert "OPC-VN/agent-executive-team" in text
+    assert "chưa kiểm cài thật" in _read(README_VI)
 
 
 def test_skill_demands_verbatim_command_blocks():
@@ -126,5 +129,6 @@ def test_changelog_has_current_and_first_release():
 
 
 def test_readme_points_to_contract_and_ecosystem():
-    text = _read(README)
-    assert "docs/CONTRACT.md" in text and "ECOSYSTEM.md" in text and "CHANGELOG.md" in text
+    for path in (README, README_VI):
+        text = _read(path)
+        assert "docs/CONTRACT.md" in text and "ECOSYSTEM.md" in text and "CHANGELOG.md" in text
