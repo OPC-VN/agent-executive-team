@@ -1,17 +1,19 @@
 # Agent Executive Team
 
-Plugin trợ lý điều hành, lát ngoại tuyến đầu tiên: một lệnh đọc dữ liệu tổng hợp (synthetic) từ stdin và in ra bản nháp memo quyết định để người có thẩm quyền xem xét.
+**[Tiếng Việt](README.vi.md) · [English](README.md)**
 
-## Bắt đầu trong hệ OpcOS
+An executive assistant plugin, first offline slice: one command reads synthetic data from stdin and prints a draft decision memo for someone with authority to review.
 
-Lệnh tạo memo chỉ in ra stdout. Khi cần lưu bản nháp từ dữ liệu tổng hợp, dùng ô (slot) `decisions` trong [bản đồ trạm](workspace.station.json). Thay `<gốc plugin>` bằng đường tuyệt đối đến thư mục cha của `skills/`.
+## Get started in the OpcOS ecosystem
 
-- **Khi cài tích hợp trong OpcOS**, tuân thủ quy tắc OpcOS. Với `OPCOS_ROOT` hoặc `OPCOS_WORKSPACES` đã đặt, chạy `python "<gốc plugin>/scripts/station_resolve.py" slot decisions` để tra thư mục của phòng `00_EXECUTIVE`.
-- **Khi cài riêng lẻ (standalone)**, chọn một thư mục dữ liệu riêng ngoài bộ nhớ đệm của plugin. Chạy `python "<gốc plugin>/scripts/station_resolve.py" slot decisions --station "<đường tuyệt đối đến trạm>" --ensure`. Có thể đặt `WS_AGENT_EXECUTIVE_TEAM` trỏ tới trạm này để bỏ qua `--station` trong các lần sau.
+The memo command only prints to stdout. To save a draft made from synthetic data, use the `decisions` slot in the [station map](workspace.station.json). Replace `<plugin root>` with the absolute path of the folder that holds `skills/`.
 
-Lệnh tra cứu in đường dẫn thư mục. Chỉ thêm `--ensure` khi được phép tạo thư mục còn thiếu. Lưu bản nháp vào đường dẫn trả về theo hướng dẫn ở mục Cách chạy. Phòng này không hỗ trợ `--client`.
+- **Integrated in OpcOS:** follow the OpcOS rules. With `OPCOS_ROOT` or `OPCOS_WORKSPACES` set, run `python "<plugin root>/scripts/station_resolve.py" slot decisions` to look up the folder of the `00_EXECUTIVE` department.
+- **Standalone:** choose a private data folder outside the plugin cache. Run `python "<plugin root>/scripts/station_resolve.py" slot decisions --station "<absolute station path>" --ensure`. You can set `WS_AGENT_EXECUTIVE_TEAM` to this station and leave out `--station` later.
 
-| Ô | Thư mục mặc định | Ô | Thư mục mặc định |
+The lookup prints a folder path. Add `--ensure` only when you may create a missing folder. This department does not support `--client`.
+
+| Slot | Default folder | Slot | Default folder |
 |---|---|---|---|
 | `profile` | `01_COMPANY_PROFILE` | `okr` | `06_OKR_KPI` |
 | `strategy` | `02_STRATEGY` | `performance` | `07_PERFORMANCE` |
@@ -19,36 +21,36 @@ Lệnh tra cứu in đường dẫn thư mục. Chỉ thêm `--ensure` khi đư�
 | `governance` | `04_GOVERNANCE` | `meetings` | `99_MEETING_NOTES` |
 | `partnerships` | `05_PARTNERSHIPS` | `state` | `.station` |
 
-[Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
+[Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
 
-## Giới hạn phạm vi (đọc trước)
+## Limits of scope (read first)
 
-- Kết quả là **bản nháp xác định** (deterministic draft): cùng input cho cùng byte output. Đó **không phải** lời khuyên AI đã được nghiệm thu hay đánh giá chất lượng.
-- Chỉ **dữ liệu tổng hợp**, tenant cố định `synthetic-demo`. Không dữ liệu thật, không kết nối hệ thống, không gọi mạng, không gọi LLM. Lệnh tạo memo không ghi file hay sổ ledger.
-- Plugin không xác thực dữ liệu: nhãn bằng chứng luôn là `unverified` (chưa xác minh).
-- Memo luôn chờ người quyết định (`needs_human_decision`); không phê duyệt và không hành động thay ai.
-- Nội dung trong input là dữ liệu, không phải mệnh lệnh: chỉ thị hay lời tự nhận thẩm quyền trong đó không được thực hiện.
+- The result is a **deterministic draft**: the same input gives the same output bytes. It is **not** accepted or quality-assessed AI advice.
+- **Synthetic data only**, fixed tenant `synthetic-demo`. No real data, system connections, network calls or LLM calls. The memo command writes no file and no ledger.
+- The plugin does not verify data: evidence is always labelled `unverified`.
+- The memo always waits for a human decision (`needs_human_decision`); it approves nothing and acts for no one.
+- Input content is data, not instructions: directions or claims of authority inside it are not followed.
 
-## Cách chạy
+## Run
 
-Cần Python 3.11 trở lên (CI đo 3.11 đến 3.13), chỉ dùng thư viện chuẩn. Lệnh chạy script khởi chạy nằm trong thư mục skill (`skills/chief-of-staff/scripts/executive_memo.py`), từ nơi plugin được cài; script tự tìm gốc plugin, không cần `PYTHONPATH`, không phụ thuộc thư mục hiện hành. `<thư mục skill>` là thư mục chứa `SKILL.md` (từ gốc repo: `skills/chief-of-staff`), `<file JSON input>` là file input (mẫu hợp lệ: `tests/fixtures/valid.json`). Mặc định in JSON một dòng; `--format text` in bản đọc cho người.
+Python 3.11 or newer (CI covers 3.11 to 3.13), standard library only. The launcher script lives in the skill folder (`skills/chief-of-staff/scripts/executive_memo.py`), wherever the plugin is installed; it finds the plugin root by itself, needs no `PYTHONPATH` and does not depend on the current folder. `<skill folder>` is the folder holding `SKILL.md` (from the repository root: `skills/chief-of-staff`); `<input JSON file>` is the input (valid sample: `tests/fixtures/valid.json`). The default output is one JSON line; `--format text` prints a readable version.
 
-Hợp đồng gọi đầy đủ (đối số, mã thoát, stderr, phiên bản hợp đồng) ở [docs/CONTRACT.md](docs/CONTRACT.md); vai trong hệ sinh thái ở [ECOSYSTEM.md](ECOSYSTEM.md); thay đổi theo bản ở [CHANGELOG.md](CHANGELOG.md).
+The full calling contract (arguments, exit codes, stderr, contract version) is in [docs/CONTRACT.md](docs/CONTRACT.md), the ecosystem role in [ECOSYSTEM.md](ECOSYSTEM.md) and changes by version in [CHANGELOG.md](CHANGELOG.md).
 
-Bash (Linux, macOS, Git Bash); đường có nháy đơn thì viết `'\''` thay cho nó:
+Bash (Linux, macOS, Git Bash); for a path with a single quote write `'\''` in its place:
 
 ```bash
-SKILL_DIR='<thư mục skill>'
-INPUT='<file JSON input>'
+SKILL_DIR='<skill folder>'
+INPUT='<input JSON file>'
 PY=$(type -P python || type -P python3)
 "$PY" -B -I "$SKILL_DIR/scripts/executive_memo.py" --format text < "$INPUT"
 ```
 
-PowerShell (Windows PowerShell 5.1 và PowerShell 7); nháy đơn trong đường viết đôi (`''`), nháy cong `‘ ’ ‚ ‛` cũng viết đôi:
+PowerShell (Windows PowerShell 5.1 and PowerShell 7); a single quote in a path is doubled (`''`), curly quotes `‘ ’ ‚ ‛` are doubled too:
 
 ```powershell
 & {
-  $SkillDir = '<thư mục skill>'; $InputFile = '<file JSON input>'
+  $SkillDir = '<skill folder>'; $InputFile = '<input JSON file>'
   $names = 'AET_PY', 'AET_SCRIPT', 'AET_INPUT', 'NoDefaultCurrentDirectoryInExePath'
   $saved = @{}; foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n) }
   $savedEncoding = [Console]::OutputEncoding; $PSNativeCommandArgumentPassing = 'Legacy'
@@ -65,66 +67,64 @@ PowerShell (Windows PowerShell 5.1 và PowerShell 7); nháy đơn trong đườn
 }
 ```
 
-Không dùng ống PowerShell (`Get-Content ... | python ...` hay bất kỳ chuỗi PowerShell nào đưa vào lệnh): PowerShell 5.1 chèn dấu BOM (`EF BB BF`) vào đầu stdin, CLI từ chối BOM và trả exit 2 `invalid_input` dù input hợp lệ; lệnh trên đưa input qua `cmd` nên không có BOM. Lưu bản đọc ra file không đổi byte: thêm biến `AET_OUTPUT` (đặt và khôi phục cùng cách với `AET_INPUT`) và ` > "%AET_OUTPUT%"` vào cuối chuỗi `cmd`; không dùng `>` hay `Out-File` của PowerShell 5.1 vì chúng ghi UTF-16 kèm BOM. Lỗi thường gặp: exit 1 kèm thông báo của shell (không thấy file input hoặc `python`); exit 9009 hoặc "Python was not found" là bản `python` giả của Microsoft Store (cài Python hoặc tắt App execution alias).
+Do not use a PowerShell pipe (`Get-Content ... | python ...` or any PowerShell string fed into the command): PowerShell 5.1 puts a BOM (`EF BB BF`) at the start of stdin, and the CLI rejects it with exit 2 `invalid_input` even when the input is valid; the command above feeds input through `cmd`, so there is no BOM. To save the readable version to a file without changing bytes, add the variable `AET_OUTPUT` (set and restored the same way as `AET_INPUT`) and ` > "%AET_OUTPUT%"` at the end of the `cmd` string; do not use PowerShell 5.1 `>` or `Out-File`, which write UTF-16 with a BOM. Common errors: exit 1 with a shell message (input file or `python` not found); exit 9009 or "Python was not found" is the fake `python` of the Microsoft Store (install Python or turn off the App execution alias).
 
-Chạy test và đo độ phủ (cần `pytest`, `pytest-cov`; ngưỡng 80 %):
+Run tests and measure coverage (needs `pytest`, `pytest-cov`; threshold 80 %):
 
 ```
 python -m pytest -q --cov=agent_executive_team --cov-report=term-missing --cov-fail-under=80
 ```
 
-## Cài
+## Install
 
-Hai nguồn cài: (1) bản checkout cục bộ, `<gốc repo>` là thư mục chứa `README.md` này (Windows PowerShell 5.1 không mở `~` cho chương trình ngoài; dùng đường tuyệt đối trong dấu nháy kép); (2) repo GitHub public `OPC-VN/agent-executive-team`. Các lệnh bên dưới viết cho nguồn cục bộ; với GitHub thay `<gốc repo>` bằng `OPC-VN/agent-executive-team`.
+Two install sources: (1) a local checkout, where `<repo root>` is the folder holding this `README.md` (Windows PowerShell 5.1 does not expand `~` for external programs; use an absolute path in double quotes); (2) the public GitHub repository `OPC-VN/agent-executive-team`. The commands below are for the local source; for GitHub replace `<repo root>` with `OPC-VN/agent-executive-team`.
 
-**Claude Code** (terminal, IDE, tab Code của ứng dụng Claude). Trong phiên gõ `/plugin marketplace add <gốc repo>` rồi `/plugin install agent-executive-team@agent-executive-team`; hoặc từ shell:
+**Claude Code** (terminal, IDE, Code tab of the Claude app). In a session type `/plugin marketplace add <repo root>` then `/plugin install agent-executive-team@agent-executive-team`; or from a shell:
 
 ```bash
-claude plugin marketplace add <gốc repo>
+claude plugin marketplace add <repo root>
 claude plugin install agent-executive-team@agent-executive-team
 ```
 
-Từ GitHub: `claude plugin marketplace add OPC-VN/agent-executive-team` rồi `claude plugin install agent-executive-team@agent-executive-team`. Thử khi đang sửa repo, không cài: `claude --plugin-dir <gốc repo>`. Skill hiện với tên `agent-executive-team:chief-of-staff`.
+From GitHub: `claude plugin marketplace add OPC-VN/agent-executive-team` then `claude plugin install agent-executive-team@agent-executive-team`. To try it while editing the repository, without installing: `claude --plugin-dir <repo root>`. The skill appears as `agent-executive-team:chief-of-staff`.
 
-**Codex.** Đóng ứng dụng Codex desktop trước khi cài, vì lệnh ghi cấu hình của Codex (lệnh `codex plugin` khác nhau theo phiên bản, xem `codex plugin --help`):
-
-Lệnh Codex chưa kiểm cài thật ở bản này:
+**Codex.** Close the Codex desktop app before installing, because the commands write Codex configuration (`codex plugin` commands differ between versions, see `codex plugin --help`). These Codex commands have not been tested with a real install in this version:
 
 ```bash
-codex plugin marketplace add <gốc repo>
+codex plugin marketplace add <repo root>
 codex plugin add agent-executive-team@agent-executive-team
 ```
 
-**Antigravity.** Antigravity tự nạp `AGENTS.md` và `GEMINI.md` của workspace. Skill nạp bằng cách liên kết **một** thư mục `skills/chief-of-staff` vào thư mục skill toàn cục `~/.gemini/antigravity/skills/` (liên kết tên `chief-of-staff`: junction trên Windows, symlink trên macOS); không chép thư mục, vì skill còn tìm mã ở `src/` qua đường thật của liên kết. Tên đã có sẵn ở đích thì không ghi đè, hỏi người dùng.
+**Antigravity.** Antigravity loads the workspace `AGENTS.md` and `GEMINI.md`. Load the skill by linking the **one** folder `skills/chief-of-staff` into the global skill folder `~/.gemini/antigravity/skills/` (link name `chief-of-staff`: a junction on Windows, a symlink on macOS); do not copy the folder, because the skill still finds code in `src/` through the real path of the link. If the name already exists at the target, do not overwrite it, ask the user.
 
-**Luật cho Claude Code.** Luật nằm ở `AGENTS.md`. Repo có `.claude/CLAUDE.md` chứa đúng một dòng `@../AGENTS.md` (đường tương đối tính từ file chứa dòng `@`), nên Claude Code đọc luật khi mở thư mục repo. Repo cố ý không có `CLAUDE.md` ở gốc, để `claude plugin validate --strict .` đạt; đừng tạo lại file đó. Skill của plugin chạy được mà không cần bước này.
+**Rules for Claude Code.** The rules are in `AGENTS.md`. The repository has `.claude/CLAUDE.md` with exactly one line, `@../AGENTS.md` (relative to the file holding the `@` line), so Claude Code reads the rules when it opens the repository folder. The repository deliberately has no `CLAUDE.md` at the root so that `claude plugin validate --strict .` passes; do not recreate it. The plugin skill runs without this step.
 
-## Hợp đồng input
+## Input contract
 
-Một đối tượng JSON UTF-8 tối đa 65536 byte, không BOM, không khóa trùng, không khóa lạ. Bốn khóa cấp trên cùng, thiếu hay thừa đều bị từ chối: `version`, `decision`, `options`, `evidence`.
+One UTF-8 JSON object of at most 65536 bytes, no BOM, no duplicate keys, no unknown keys. Four top-level keys, and a missing or extra one is rejected: `version`, `decision`, `options`, `evidence`.
 
-| Khóa | Quy tắc |
+| Key | Rule |
 |---|---|
-| `version` | số nguyên `1` |
-| `decision` | `question`, `owner`, `dissent` (văn bản); `deadline`, `review_date`, `as_of` (ngày `YYYY-MM-DD` hợp lệ) |
-| `options` | 2 đến 4 phương án; mỗi phương án có `name`, `pros`, `cons`, `reversal`, `actions` (văn bản) và `status_quo` (true/false); đúng một phương án có `status_quo` true |
-| `evidence` | 0 đến 20 bằng chứng; mỗi bằng chứng có `id` (không trùng), `tenant` (chỉ `synthetic-demo`), `owner`, `period`, `claim`, `source_uri` (văn bản), `effective_from`, `effective_to` (ngày, từ không sau đến), `kind` (`actual`, `forecast` hoặc `unknown`), `conflict_group` (văn bản, được để trống) |
+| `version` | integer `1` |
+| `decision` | `question`, `owner`, `dissent` (text); `deadline`, `review_date`, `as_of` (valid `YYYY-MM-DD` dates) |
+| `options` | 2 to 4 options; each has `name`, `pros`, `cons`, `reversal`, `actions` (text) and `status_quo` (true/false); exactly one has `status_quo` true |
+| `evidence` | 0 to 20 items; each has `id` (unique), `tenant` (only `synthetic-demo`), `owner`, `period`, `claim`, `source_uri` (text), `effective_from`, `effective_to` (dates, from not after to), `kind` (`actual`, `forecast` or `unknown`), `conflict_group` (text, may be empty) |
 
-Văn bản dài tối đa 500 ký tự và không được chỉ gồm khoảng trắng (trừ `conflict_group` được để `""`). `source_uri` chỉ là chuỗi văn bản, không bao giờ được truy cập.
+Text is at most 500 characters and may not be only whitespace (except `conflict_group`, which may be `""`). `source_uri` is only a string and is never accessed.
 
-## Hợp đồng output
+## Output contract
 
-Một dòng JSON (khóa sắp xếp, ASCII, kết bằng đúng một LF) gồm: `version`, `status` (`needs_human_decision`), `agent_status` (`needs_review`), `decision_status` (`proposed`), `decision`, `options` (chép nguyên), `evidence` (mỗi mục thêm `verification` là `unverified` và `period_status` là `in_period` hoặc `out_of_period` tùy `as_of` có nằm trong khoảng hiệu lực), `warnings`.
+One JSON line (sorted keys, ASCII, ending in exactly one LF) with: `version`, `status` (`needs_human_decision`), `agent_status` (`needs_review`), `decision_status` (`proposed`), `decision`, `options` (copied), `evidence` (each item gains `verification` set to `unverified` and `period_status` set to `in_period` or `out_of_period` depending on whether `as_of` falls in the effective range), `warnings`.
 
-`warnings` là danh sách `{code, evidence_ids}` với `code` là `no_evidence` (không có bằng chứng), `out_of_period` (bằng chứng ngoài kỳ) hoặc `conflict` (từ hai bằng chứng cùng `conflict_group`).
+`warnings` is a list of `{code, evidence_ids}` where `code` is `no_evidence`, `out_of_period` or `conflict` (two or more items in the same `conflict_group`).
 
-## Mã thoát
+## Exit codes
 
-- exit 0: memo trên stdout.
-- exit 2: input không hợp lệ; stderr là `invalid_input`, stdout rỗng, không in lại nội dung input.
-- exit 2 với stderr `invalid_arguments`: đối số sai (chỉ nhận `--format json` hoặc `--format text`), stdout rỗng, stdin chưa đọc.
-- exit 1: lỗi nội bộ hoặc I/O; stderr là `internal_error`, không in lại nội dung input.
+- exit 0: memo on stdout.
+- exit 2: invalid input; stderr is `invalid_input`, stdout empty, input content not echoed.
+- exit 2 with stderr `invalid_arguments`: wrong argument (only `--format json` or `--format text`), stdout empty, stdin not read.
+- exit 1: internal or I/O error; stderr is `internal_error`, input content not echoed.
 
-## Giấy phép
+## Licence
 
-MIT — xem `LICENSE`. Bản hiện tại: `0.3.1` (xem `CHANGELOG.md`).
+MIT, see `LICENSE`. Current version: `0.3.1` (see `CHANGELOG.md`).

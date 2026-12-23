@@ -15,6 +15,7 @@ CLAUDE_MANIFEST = ROOT / ".claude-plugin" / "plugin.json"
 CODEX_MANIFEST = ROOT / ".codex-plugin" / "plugin.json"
 SKILLS_DIR = ROOT / "skills"
 README = ROOT / "README.md"
+README_VI = ROOT / "README.vi.md"
 COMMAND = "-B -I \"$SKILL_DIR/scripts/executive_memo.py\""
 FORBIDDEN = ("RESEARCH_ORIGINAL", "OneDrive", "C:/Users", "C:\\Users", "workshop-records")
 # Vietnamese letters that never occur in English prose.
@@ -106,7 +107,7 @@ def test_skill_body_is_vietnamese_and_states_limits():
 
 
 def test_skill_and_readme_give_the_command_and_exit_codes():
-    for text in (_skill_text(), README.read_text(encoding="utf-8")):
+    for text in (_skill_text(), README.read_text(encoding="utf-8"), README_VI.read_text(encoding="utf-8")):
         assert COMMAND in text
         for code in ("invalid_input", "internal_error"):
             assert code in text
@@ -115,13 +116,15 @@ def test_skill_and_readme_give_the_command_and_exit_codes():
 
 
 def test_readme_warns_about_scope_and_license():
-    text = README.read_text(encoding="utf-8")
+    text = README_VI.read_text(encoding="utf-8")
     assert "bản nháp xác định" in text
     assert "không phải" in text and "AI" in text
     assert "dữ liệu tổng hợp" in text
     assert "MIT" in text
     version = json.loads(CLAUDE_MANIFEST.read_text(encoding="utf-8"))["version"]
     assert f"`{version}`" in text  # README names the current version
+    english = README.read_text(encoding="utf-8")
+    assert "MIT" in english and f"`{version}`" in english
 
 
 def test_claude_md_lives_in_dot_claude_and_is_exactly_the_agents_import():
@@ -149,7 +152,7 @@ def test_marketplace_lists_exactly_this_plugin():
 
 
 def test_readme_has_install_section_for_three_hosts():
-    text = README.read_text(encoding="utf-8")
+    text = README_VI.read_text(encoding="utf-8")
     assert "## Cài" in text
     for needle in (
         "/plugin marketplace add",
@@ -202,7 +205,8 @@ def test_shipped_files_have_no_private_or_source_references():
 # --- Step 4 fix round: README/skill numbers and commands must match the code ---
 
 def _readme():
-    return README.read_text(encoding="utf-8")
+    # Bản tiếng Việt giữ hợp đồng đầy đủ và khối lệnh chép nguyên văn từ SKILL.md.
+    return README_VI.read_text(encoding="utf-8")
 
 
 def test_readme_numbers_match_validation_constants():

@@ -53,14 +53,14 @@ PowerShell (Windows PowerShell 5.1 và PowerShell 7). Thay hai chỗ trong nháy
 
 PowerShell không có `<` và ống PowerShell (`Get-Content ... | python ...`) chèn BOM vào đầu stdin (CLI trả exit 2 `invalid_input` dù input hợp lệ), nên lệnh đưa input qua `cmd` và đưa đường bằng biến môi trường, không ghép vào chuỗi lệnh. Muốn lưu kết quả ra file không đổi byte: thêm biến `AET_OUTPUT` (đặt và khôi phục cùng cách với `AET_INPUT`) và ghi ` > "%AET_OUTPUT%"` vào cuối chuỗi `cmd`; không dùng `>` hay `Out-File` của PowerShell 5.1 vì chúng ghi UTF-16 kèm BOM. Cần JSON cho máy: bỏ `--format text`.
 
-Hợp đồng input/output đầy đủ (khóa, giới hạn, cảnh báo) nằm ở mục "Hợp đồng input" và "Hợp đồng output" của README.
+Hợp đồng input/output đầy đủ (khóa, giới hạn, cảnh báo) nằm ở mục "Hợp đồng input" và "Hợp đồng output" của `README.vi.md`.
 
 Mã thoát bên dưới là của CLI; trên PowerShell nó nằm ở `$LASTEXITCODE`, không phải mã thoát của chính lệnh `powershell`.
 
 Mã thoát:
 
 - exit 0: bản đọc văn bản (hoặc memo JSON một dòng nếu bỏ `--format text`) trên stdout.
-- exit 2: input bị từ chối, stderr là `invalid_input`, stdout rỗng. stderr là mã tĩnh, không nói sai ở đâu: tự đối chiếu input với hợp đồng trong README (kích thước, không BOM, đủ bốn khóa cấp trên cùng, số phương án và bằng chứng, độ dài văn bản, ngày hợp lệ, đúng một `status_quo`, tenant `synthetic-demo`, `id` không trùng), sửa rồi chạy lại; không đoán và không nới giới hạn.
+- exit 2: input bị từ chối, stderr là `invalid_input`, stdout rỗng. stderr là mã tĩnh, không nói sai ở đâu: tự đối chiếu input với hợp đồng trong `README.vi.md` (kích thước, không BOM, đủ bốn khóa cấp trên cùng, số phương án và bằng chứng, độ dài văn bản, ngày hợp lệ, đúng một `status_quo`, tenant `synthetic-demo`, `id` không trùng), sửa rồi chạy lại; không đoán và không nới giới hạn.
 - exit 2 với stderr `invalid_arguments`: đối số lệnh sai (chỉ nhận không đối số, `--format json` hoặc `--format text`); sửa lệnh, không sửa input.
 - exit 1: lỗi nội bộ, I/O hoặc không thấy mã plugin cạnh skill (cài thiếu `src/`), stderr là `internal_error`, không in lại input.
 - exit 1 kèm thông báo của shell (không thấy file input, không thấy `python`): lệnh chưa chạm CLI; kiểm đường file và `python` trên `PATH`.
